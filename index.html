@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>SQL Study Lab | Class XII</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top"><span class="brand-mark">&gt;_</span><span>SQL Study Lab</span></a>
+        <p class="side-caption">Class XII · PT-2</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#theory"><span>01</span>Theory</a>
+          <a class="nav-item" href="#code"><span>02</span>Code Lab</a>
+          <a class="nav-item" href="#exam"><span>03</span>Exam checklist</a>
+        </nav>
+        <div class="progress-card">
+          <p>Study progress</p>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <strong id="progressText">0 / 12 topics</strong>
+          <button id="resetProgress" class="text-button">Reset progress</button>
+        </div>
+        <p class="side-note">Built from your notes, practice sheets, and sample papers.</p>
+      </aside>
+
+      <main id="top">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">INTERACTIVE CHAPTER GUIDE</p>
+            <h1>Learn SQL like you’ll be tested on it.</h1>
+            <p class="hero-copy">Clear theory, exam-ready syntax, and a safe SQL sandbox that checks what your query <em>does</em>—not whether you used the same capitalization or spacing.</p>
+          </div>
+          <div class="hero-orb"><span>SQL</span><small>practice<br>with intent</small></div>
+        </header>
+
+        <section id="theory" class="section-block">
+          <div class="section-heading">
+            <div><p class="eyebrow">01 · THEORY</p><h2>Build the mental model first.</h2></div>
+            <p>Each theory topic is a complete mini-chapter: definition, distinctions, rules, examples, pitfalls and rapid recall. The coverage has been expanded from the notes by auditing every SQL/Python database question in your papers.</p>
+          </div>
+          <div class="code-layout theory-layout">
+            <div id="theoryList" class="lesson-list" aria-label="Theory chapters"></div>
+            <article id="theoryPanel" class="lesson-panel"></article>
+          </div>
+        </section>
+
+        <section id="code" class="section-block">
+          <div class="section-heading">
+            <div><p class="eyebrow">02 · CODE LAB</p><h2>Syntax, patterns, and a real practice loop.</h2></div>
+            <p>Every command includes its language category. Select a lesson, read the pattern, then switch to <strong>Try it</strong> to solve an exam-style question on a stored sample database.</p>
+          </div>
+          <div class="code-layout">
+            <div id="lessonList" class="lesson-list" aria-label="SQL syntax lessons"></div>
+            <article class="lesson-panel">
+              <div id="lessonContent"></div>
+              <div class="lab-tabs" role="tablist">
+                <button class="lab-tab active" data-tab="example" role="tab">Example &amp; notes</button>
+                <button class="lab-tab" data-tab="practice" role="tab">Try it</button>
+              </div>
+              <div id="examplePane" class="tab-pane"></div>
+              <div id="practicePane" class="tab-pane hidden"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="exam" class="section-block exam-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">03 · EXAM CHECKLIST</p><h2>Before you submit an answer.</h2></div>
+          </div>
+          <div class="checklist">
+            <label><input type="checkbox" data-check="semicolon"><span>Did I end the SQL statement with <code>;</code>?</span></label>
+            <label><input type="checkbox" data-check="quotes"><span>Are text and date values quoted, while numeric values are not?</span></label>
+            <label><input type="checkbox" data-check="null"><span>Did I use <code>IS NULL</code> / <code>IS NOT NULL</code>, never <code>= NULL</code>?</span></label>
+            <label><input type="checkbox" data-check="group"><span>For a grouped answer, are non-aggregate selected fields in <code>GROUP BY</code>?</span></label>
+            <label><input type="checkbox" data-check="commit"><span>In Python MySQL code, did I call <code>commit()</code> after INSERT, UPDATE, or DELETE?</span></label>
+            <label><input type="checkbox" data-check="close"><span>In Python MySQL code, did I close cursor and connection?</span></label>
+          </div>
+        </section>
+      </main>
+    </div>
+    <template id="resultTemplate"><div class="result-box"></div></template>
+    <button id="workbenchToggle" class="workbench-toggle" aria-controls="workbench" aria-expanded="false" title="Open SQL & Python workbench">
+      <span>&gt;_</span> Workbench
+    </button>
+    <section id="workbench" class="workbench hidden-workbench" aria-label="SQL and Python workbench">
+      <header class="workbench-header">
+        <div><span class="workbench-dot"></span><strong>Practice Workbench</strong><small id="activeDatabaseLabel">DATABASE · SCHOOL</small></div>
+        <button id="workbenchClose" class="icon-button" aria-label="Close workbench">×</button>
+      </header>
+      <div class="workbench-tabs" role="tablist">
+        <button class="workbench-tab active" data-workbench-tab="sql" role="tab">SQL compiler</button>
+        <button class="workbench-tab" data-workbench-tab="python" role="tab">Python connectivity</button>
+      </div>
+      <div id="sqlWorkbenchPane" class="workbench-pane">
+        <p class="workbench-help">Run <code>CREATE/USE/SHOW/DESCRIBE/ALTER/DROP</code>, <code>INSERT/UPDATE/DELETE</code>, and the taught <code>SELECT</code> queries. Multiple statements are supported.</p>
+        <textarea id="sqlWorkbenchEditor" class="sql-editor workbench-editor" spellcheck="false">SHOW DATABASES;
+USE school;
+SHOW TABLES;</textarea>
+        <div class="lab-actions">
+          <button id="runSqlWorkbench" class="run-btn">Run SQL</button>
+          <button id="resetSqlWorkbench" class="answer-btn">Reset databases</button>
+        </div>
+        <div id="sqlWorkbenchResult" class="workbench-result">Ready. The sample SCHOOL, LIBRARY and INVENTORY databases are loaded.</div>
+      </div>
+      <div id="pythonWorkbenchPane" class="workbench-pane hidden">
+        <p class="workbench-help">Explore the standard connector flow. The simulator recognises <code>connect</code>, <code>cursor</code>, <code>execute</code>, <code>fetchone</code>, <code>fetchall</code>, <code>commit</code>, <code>rowcount</code>, and <code>close</code>.</p>
+        <textarea id="pythonWorkbenchEditor" class="sql-editor workbench-editor" spellcheck="false">import mysql.connector as mys
+
+db = mys.connect(host='localhost', user='root', password='demo', database='school')
+cur = db.cursor()
+cur.execute("SELECT Name, Balance FROM Customers WHERE House = %s", ('Red',))
+rows = cur.fetchall()
+print(rows)
+print("Rows:", cur.rowcount)
+cur.close()
+db.close()</textarea>
+        <div class="lab-actions">
+          <button id="runPythonWorkbench" class="run-btn">Simulate Python</button>
+          <button id="loadPythonExample" class="answer-btn">Load write example</button>
+        </div>
+        <div id="pythonWorkbenchResult" class="workbench-result">This is a safe simulator: it uses the same in-browser databases as the SQL compiler.</div>
+      </div>
+      <footer class="workbench-footer">Drag the lower-right resize handle. Your changes live only in this browser tab; use Reset databases to restore samples.</footer>
+    </section>
+    <script src="theory-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
